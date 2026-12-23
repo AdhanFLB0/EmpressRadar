@@ -3,80 +3,167 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>EmpressRadar — Painel local</title>
+  <meta name="theme-color" content="#101a19">
+  <title>EmpressRadar — Business Suite</title>
   <link rel="stylesheet" href="/static/styles.css">
   <script src="/static/scripts.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
+    <aside class="sidebar">
       <a class="brand" href="/" aria-label="EmpressRadar início">
         <span class="brand-mark">ER</span>
-        <span><strong>EmpressRadar</strong><small>LOCAL BUSINESS INTELLIGENCE</small></span>
+        <span><strong>EmpressRadar</strong><small>BUSINESS SUITE · V2.0</small></span>
       </a>
-      <div class="server-state"><span class="status-dot" id="serverDot"></span><span id="serverStatus">Conectando ao servidor...</span></div>
-    </header>
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Visão geral</button>
+        <button class="nav-item" data-view="search"><span>⌕</span> Localizador</button>
+        <button class="nav-item" data-view="leads"><span>◎</span> CRM / Leads</button>
+        <button class="nav-item" data-view="messages"><span>✉</span> Mensagens</button>
+        <button class="nav-item" data-view="contracts"><span>▤</span> Contratos</button>
+        <button class="nav-item" data-view="exports"><span>⇩</span> Exportação</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection"><span id="connectionDot" class="dot"></span><span id="connectionText">Verificando servidor…</span></div>
+        <small>Execução local · seus dados ficam neste computador</small>
+      </div>
+    </aside>
 
-    <main>
-      <section class="hero">
-        <div>
-          <p class="eyebrow">PAINEL DE PROSPECÇÃO</p>
-          <h1>Encontre oportunidades <span>locais.</span></h1>
-          <p class="hero-copy">Pesquise estabelecimentos, visualize dados atuais do Google Places e organize seu acompanhamento comercial.</p>
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">PAINEL DE OPERAÇÕES</p><h1 id="pageTitle">Visão geral</h1></div>
+        <div class="topbar-right"><span class="version-pill">V2.0</span><span class="local-pill">● LOCAL</span></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow">BEM-VINDO AO EMPRESSRADAR</p><h2>Encontre. Organize. Desenvolva.</h2><p class="muted">Localize oportunidades e organize seu próprio relacionamento comercial.</p></div>
+          <button class="btn btn-primary" data-go="search">＋ Nova pesquisa</button>
         </div>
-        <div class="hero-icon" aria-hidden="true">⌕</div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">LEADS NO CRM</span><strong id="statTotal">—</strong><small>Identificadores salvos</small></article>
+          <article class="stat-card"><span class="stat-label">NOVOS</span><strong id="statNew">—</strong><small>Aguardando organização</small></article>
+          <article class="stat-card"><span class="stat-label">INTERESSADOS</span><strong id="statInterested">—</strong><small>Etapa do relacionamento</small></article>
+          <article class="stat-card"><span class="stat-label">MODELOS</span><strong id="statTemplates">—</strong><small>Mensagens disponíveis</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">FLUXO DE TRABALHO</p><h3>Central de operações</h3></div></div>
+            <div class="quick-actions">
+              <button class="quick-action" data-go="search"><span class="quick-icon">⌕</span><span><b>Localizador expandido</b><small>Pesquisar nichos e páginas</small></span><span class="arrow">→</span></button>
+              <button class="quick-action" data-go="leads"><span class="quick-icon">◎</span><span><b>Gerenciar CRM</b><small>Editar perfis e atividades</small></span><span class="arrow">→</span></button>
+              <button class="quick-action" data-go="messages"><span class="quick-icon">✉</span><span><b>Personalizar mensagens</b><small>Usar modelos editáveis</small></span><span class="arrow">→</span></button>
+              <button class="quick-action" data-go="contracts"><span class="quick-icon">▤</span><span><b>Gerar minuta</b><small>Criar documento DOCX</small></span><span class="arrow">→</span></button>
+            </div>
+          </article>
+          <article class="panel"><p class="eyebrow">ARQUITETURA V2.0</p><h3>Separação de dados</h3><p class="muted">Os detalhes retornados pelo Google são exibidos na pesquisa e consultados sob demanda. O banco mantém Place IDs e informações próprias inseridas e confirmadas por você.</p><div class="notice notice-info">A V2.0 não usa IA generativa. Mensagens e documentos são montados com modelos editáveis e dados próprios.</div><a class="text-link" href="https://developers.google.com/maps/documentation/places/web-service/policies" target="_blank" rel="noopener">Políticas do Google Maps Platform ↗</a></article>
+        </div>
       </section>
 
-      <section class="stats-grid" aria-label="Resumo dos leads">
-        <article class="stat-card"><span class="stat-label">LEADS SALVOS</span><strong id="statTotal">—</strong><small>Identificadores no banco local</small></article>
-        <article class="stat-card"><span class="stat-label">NOVOS</span><strong id="statNew">—</strong><small>Aguardando acompanhamento</small></article>
-        <article class="stat-card"><span class="stat-label">EM CONTATO</span><strong id="statContact">—</strong><small>Contato pendente ou realizado</small></article>
-        <article class="stat-card"><span class="stat-label">INTERESSADOS</span><strong id="statInterested">—</strong><small>Marcados como interessados</small></article>
-      </section>
-
-      <section class="panel search-panel">
-        <div class="section-heading">
-          <div><p class="eyebrow">01 / DESCOBERTA</p><h2>Pesquisar empresas</h2></div>
-          <span class="api-chip">Google Places API</span>
-        </div>
-        <form id="searchForm" class="search-form">
-          <label>Nicho ou atividade<input id="nicho" name="nicho" placeholder="Ex.: pet shops, restaurantes, salões" required maxlength="100"></label>
-          <label>Cidade<input id="cidade" name="cidade" placeholder="Ex.: Ponta Porã" required maxlength="100"></label>
-          <label>Estado (UF)<input id="estado" name="estado" placeholder="MS" required minlength="2" maxlength="2" value="MS"></label>
-          <label>Resultados<select id="limite" name="limite"><option value="5">5 resultados</option><option value="10">10 resultados</option><option value="20" selected>20 resultados</option></select></label>
-          <label class="check-label"><input id="exigirTelefone" type="checkbox"> Somente com telefone público</label>
-          <button class="primary-button" id="searchButton" type="submit"><span>⌕</span> Pesquisar agora</button>
+      <section class="view" id="view-search">
+        <div class="section-intro"><div><p class="eyebrow">GOOGLE PLACES · BUSCA TEMPORÁRIA</p><h2>Localizador expandido</h2><p class="muted">Pesquise vários nichos e avance por páginas. Os campos retornados são exibidos sem filtros derivados e não são exportados ou salvos no CRM.</p></div></div>
+        <form id="searchForm" class="panel form-grid">
+          <label>Cidade<input name="cidade" placeholder="Ex.: Ponta Porã" required maxlength="120"></label>
+          <label>Estado (UF)<input name="estado" placeholder="MS" required maxlength="2"></label>
+          <label class="span-2">Nichos / termos de pesquisa <small>Separe por vírgula. Até 5 termos.</small><input name="nichos" placeholder="Pet shops, clínicas veterinárias, banho e tosa" required></label>
+          <label>Resultados por página<select name="limite_por_pagina"><option value="10">10</option><option value="20" selected>20</option></select></label>
+          <label>Páginas por termo<select name="paginas_por_termo"><option value="1">1 página</option><option value="2">2 páginas</option><option value="3">3 páginas</option></select></label>
+          
+          <div class="span-2 form-actions"><button class="btn btn-primary" type="submit" id="searchButton">⌕ Pesquisar no Google Maps</button><span class="muted small">Máximo de 10 requisições por execução; a Demo Key tem cota diária por API.</span></div>
         </form>
-        <div id="searchMessage" class="message" role="status" aria-live="polite"></div>
+        <div id="searchNotice" class="notice hidden"></div>
+        <div class="panel results-panel"><div class="panel-heading"><div><p class="eyebrow">RESULTADOS DA CONSULTA ATUAL</p><h3 id="searchResultsTitle">Nenhuma pesquisa executada</h3></div><span id="searchCount" class="count-pill">0 resultados</span></div><div id="searchResults" class="empty-state">Preencha os campos acima para iniciar uma pesquisa.</div><p class="google-attribution"><span translate="no">Google Maps</span> · Os dados desta seção são exibidos para consulta atual e não são salvos no CRM. Somente o Place ID pode ser persistido. Confirme informações comerciais por fonte independente antes de cadastrá-las.</p></div>
       </section>
 
-      <section class="panel results-panel">
-        <div class="section-heading">
-          <div><p class="eyebrow">02 / RESULTADOS AO VIVO</p><h2>Possíveis oportunidades <span id="resultCount" class="count-pill">0</span></h2></div>
-          <button class="subtle-button" id="clearResults" type="button">Limpar resultados</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Empresa</th><th>Avaliação</th><th>Contato</th><th>Presença digital</th><th>Google Maps</th><th></th></tr></thead>
-            <tbody id="resultsBody"><tr><td colspan="6" class="empty-cell">Faça uma pesquisa para visualizar os resultados.</td></tr></tbody>
-          </table>
-        </div>
-        <div class="attribution" translate="no"><span class="google-mark">Google Maps</span><span>Dados de estabelecimentos fornecidos por Google Maps. Conteúdo exibido em tempo real.</span></div>
-        <p class="fine-print">Os resultados sem site são aqueles sem site próprio informado na resposta do Google. Telefone público não significa WhatsApp confirmado. Os dados do Google não são gravados no banco local.</p>
+      <section class="view" id="view-leads">
+        <div class="section-intro"><div><p class="eyebrow">RELACIONAMENTO COMERCIAL</p><h2>CRM / Leads</h2><p class="muted">O CRM armazena Place IDs e dados próprios que você informar e confirmar por fonte independente.</p></div><button class="btn btn-secondary" id="refreshLeads">↻ Atualizar</button></div>
+        <div id="leadsList" class="panel"><div class="empty-state">Carregando registros…</div></div>
       </section>
 
-      <section class="panel leads-panel">
-        <div class="section-heading">
-          <div><p class="eyebrow">03 / ORGANIZAÇÃO</p><h2>Meus leads salvos</h2><p class="section-copy">Aqui ficam os Place IDs e as informações de acompanhamento criadas no EmpressRadar.</p></div>
-          <button class="subtle-button" id="refreshLeads" type="button">↻ Atualizar lista</button>
+      <section class="view" id="view-messages">
+        <div class="section-intro"><div><p class="eyebrow">COMUNICAÇÃO</p><h2>Mensagens personalizadas</h2><p class="muted">Crie modelos e gere rascunhos com dados próprios previamente confirmados.</p></div></div>
+        <div class="two-column">
+          <form id="templateForm" class="panel form-grid one-column">
+            <div class="panel-heading span-2"><div><p class="eyebrow">BIBLIOTECA</p><h3>Novo modelo de mensagem</h3></div></div>
+            <label>Nome do modelo<input name="nome" required maxlength="100" placeholder="Apresentação comercial"></label>
+            <label>Canal<select name="canal"><option value="GERAL">Geral</option><option value="EMAIL">E-mail</option><option value="WHATSAPP">WhatsApp</option></select></label>
+            <label>Assunto (opcional)<input name="assunto" maxlength="300" placeholder="Apresentação - {{empresa}}"></label>
+            <label>Corpo da mensagem<textarea name="corpo" required maxlength="5000" rows="7" placeholder="Olá, {{contato}}! Sou {{remetente}}..."></textarea></label>
+            <p class="muted small span-2">Variáveis: {{empresa}}, {{contato}}, {{remetente}}, {{servico}}, {{telefone}}, {{email}}, {{cidade}}, {{estado}}.</p>
+            <button class="btn btn-primary span-2" type="submit">Salvar modelo</button>
+          </form>
+          <div class="panel form-grid one-column">
+            <div class="panel-heading span-2"><div><p class="eyebrow">GERADOR</p><h3>Montar mensagem</h3></div></div>
+            <label>Empresa salva no CRM<select id="messageLead" required><option value="">Carregando empresas salvas…</option></select></label>
+            <div id="messageLeadInfo" class="notice notice-info span-2" aria-live="polite">Selecione uma empresa salva. Leads sem perfil próprio também aparecem e podem ser completados no CRM.</div>
+            <button class="btn btn-secondary hidden" id="openMessageLeadProfile" type="button">Cadastrar perfil no CRM</button>
+            <label>Modelo<select id="messageTemplate" required><option value="">Selecione um modelo</option></select></label>
+            <button class="btn btn-primary" id="renderMessage" type="button" disabled>Gerar rascunho</button>
+            <label>Pré-visualização<textarea id="messagePreview" rows="8" readonly placeholder="A mensagem aparecerá aqui."></textarea></label>
+            <div class="form-actions"><button class="btn btn-secondary" id="copyMessage" type="button" disabled>Copiar mensagem</button></div>
+            <div class="notice notice-info span-2">A ferramenta não envia mensagens. Revise o conteúdo e use apenas quando houver autorização ou base apropriada para contato. O sistema exige confirmação no perfil.</div>
+          </div>
         </div>
-        <div id="leadsMessage" class="message" role="status" aria-live="polite"></div>
-        <div id="savedLeads" class="saved-leads"><div class="empty-state">Nenhum lead salvo ainda.</div></div>
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">MODELOS SALVOS</p><h3>Biblioteca de mensagens</h3></div></div><div id="templatesList" class="empty-state">Carregando modelos…</div></div>
       </section>
+
+      <section class="view" id="view-contracts">
+        <div class="section-intro"><div><p class="eyebrow">DOCUMENTOS</p><h2>Gerador de contratos</h2><p class="muted">Gere uma minuta editável em DOCX com informações fornecidas pelas partes.</p></div></div>
+        <form id="contractForm" class="panel form-grid">
+          <label>Contratante<input name="contratante" required maxlength="180" placeholder="Nome ou razão social"></label>
+          <label>Prestador(a)<input name="prestador" required maxlength="180" placeholder="Nome ou razão social"></label>
+          <label class="span-2">Objeto do contrato<textarea name="objeto" required rows="3" maxlength="5000" placeholder="Descreva o serviço contratado."></textarea></label>
+          <label class="span-2">Entregáveis<textarea name="entregaveis" required rows="3" maxlength="5000" placeholder="Liste os materiais, etapas ou entregas."></textarea></label>
+          <label>Valor<input name="valor" required maxlength="200" placeholder="Ex.: R$ 800,00"></label>
+          <label>Forma de pagamento<input name="forma_pagamento" required maxlength="5000" placeholder="Ex.: 50% na entrada e 50% na entrega"></label>
+          <label>Prazo de entrega<input name="prazo_entrega" required maxlength="5000" placeholder="Ex.: 15 dias após aprovação"></label>
+          <label>Data de início<input name="data_inicio" maxlength="100" placeholder="A combinar"></label>
+          <label class="span-2">Vigência<input name="vigencia" maxlength="1000" placeholder="Prazo de validade do contrato, se aplicável"></label>
+          <label class="span-2">Confidencialidade<textarea name="confidencialidade" rows="2" maxlength="3000" placeholder="Cláusula opcional"></textarea></label>
+          <label class="span-2">Encerramento / rescisão<textarea name="rescisao" rows="2" maxlength="3000" placeholder="Condições a revisar com profissional qualificado"></textarea></label>
+          <label class="span-2">Foro (opcional)<input name="foro" maxlength="3000" placeholder="A definir após orientação profissional"></label>
+          <label class="check-label span-2"><input type="checkbox" name="confirmado_independentemente" required> Confirmo que os dados desta minuta foram fornecidos pelas partes ou obtidos de fonte independente, não copiados do Google Places.</label>
+          <div class="notice notice-warning span-2">O documento é uma minuta inicial, não aconselhamento jurídico. Por ser um documento que pode gerar obrigações, deve ser revisado por um adulto responsável e profissional qualificado antes de qualquer uso ou assinatura.</div>
+          <div class="span-2 form-actions"><button class="btn btn-primary" type="submit">▤ Gerar minuta DOCX</button><span id="contractStatus" class="muted small"></span></div>
+        </form>
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">ARQUIVOS GERADOS</p><h3>Minutas recentes</h3></div></div><div id="contractsList" class="empty-state">Carregando documentos…</div></div>
+      </section>
+
+      <section class="view" id="view-exports">
+        <div class="section-intro"><div><p class="eyebrow">SAÍDA DE DADOS</p><h2>Exportação</h2><p class="muted">Baixe os registros do CRM e as informações próprias que você cadastrou.</p></div></div>
+        <div class="export-grid">
+          <article class="panel export-card"><span class="export-icon">▤</span><h3>CSV</h3><p class="muted">Compatível com planilhas e ferramentas de análise.</p><a class="btn btn-primary" href="/api/export/leads.csv">Baixar CSV</a></article>
+          <article class="panel export-card"><span class="export-icon">▦</span><h3>Excel (XLSX)</h3><p class="muted">Planilha com cabeçalhos, filtros e colunas dimensionadas.</p><a class="btn btn-primary" href="/api/export/leads.xlsx">Baixar XLSX</a></article>
+        </div>
+        <div class="notice notice-info">A exportação inclui Place IDs e dados próprios do CRM. Não inclui nomes, telefones, avaliações, endereços ou outros conteúdos obtidos do Google Places.</div>
+      </section>
+
+      <footer class="footer">EmpressRadar V2.0 · Aplicação local · Python + Flask + SQLite</footer>
     </main>
-
-    <footer><span>EMPRESSRADAR V1.0</span><span>Executando somente neste computador · <span translate="no">Google Maps</span></span></footer>
   </div>
+
+  <dialog id="profileDialog" class="modal">
+    <form id="profileForm" class="modal-content">
+      <div class="modal-heading"><div><p class="eyebrow">DADOS PRÓPRIOS</p><h2>Perfil comercial</h2></div><button type="button" class="icon-button" data-close="profileDialog" aria-label="Fechar">×</button></div>
+      <input type="hidden" name="place_id">
+      <label>Nome da empresa<input name="empresa" required maxlength="180"></label>
+      <label>Nome do contato<input name="contato" maxlength="180"></label>
+      <div class="form-grid"><label>Telefone<input name="telefone" maxlength="50"></label><label>WhatsApp<input name="whatsapp" maxlength="50"></label></div>
+      <div class="form-grid"><label>E-mail<input name="email" type="email" maxlength="254"></label><label>Site confirmado independentemente<input name="website" type="url" maxlength="500"></label></div>
+      <label>Endereço<input name="endereco" maxlength="300"></label>
+      <div class="form-grid"><label>Cidade<input name="cidade" maxlength="120"></label><label>Estado<input name="estado" maxlength="60"></label></div>
+      <label>Serviço que você oferece<input name="servico" maxlength="500" placeholder="Ex.: criação de sites"></label>
+      <label>Presença digital verificada independentemente<select name="presenca_digital"><option value="NAO_VERIFICADO">Ainda não verificada</option><option value="SITE_PROPRIO">Site próprio confirmado</option><option value="SEM_SITE_PROPRIO">Ausência de site próprio confirmada</option><option value="REDES_SOCIAIS">Presença apenas em redes sociais confirmada</option></select></label>
+      <label>Seu nome / remetente<input name="remetente" maxlength="180"></label>
+      <label>Fonte independente dos dados<input name="fonte_informacao" required maxlength="500" placeholder="Ex.: contato direto / dados enviados pela empresa"></label>
+      <label class="check-label"><input type="checkbox" name="confirmado_independentemente" required> Confirmo que estes dados foram fornecidos pela empresa ou obtidos independentemente, não copiados do Google Places.</label>
+      <label class="check-label"><input type="checkbox" name="autorizado_para_contato"> Confirmo que há autorização ou base apropriada para contato, após verificação.</label>
+      <div class="form-actions"><button class="btn btn-secondary" type="button" data-close="profileDialog">Cancelar</button><button class="btn btn-primary" type="submit">Salvar perfil</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailsDialog" class="modal">
+    <div class="modal-content"><div class="modal-heading"><div><p class="eyebrow">CONSULTA ATUAL</p><h2>Detalhes do Google Maps</h2></div><button type="button" class="icon-button" data-close="detailsDialog" aria-label="Fechar">×</button></div><div id="placeDetails" class="details-content"></div><p class="google-attribution"><span translate="no">Google Maps</span></p></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
