@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>EmpressRadar — Painel local</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/scripts.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="EmpressRadar início">
+        <span class="brand-mark">ER</span>
+        <span><strong>EmpressRadar</strong><small>LOCAL BUSINESS INTELLIGENCE</small></span>
+      </a>
+      <div class="server-state"><span class="status-dot" id="serverDot"></span><span id="serverStatus">Conectando ao servidor...</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PAINEL DE PROSPECÇÃO</p>
+          <h1>Encontre oportunidades <span>locais.</span></h1>
+          <p class="hero-copy">Pesquise estabelecimentos, visualize dados atuais do Google Places e organize seu acompanhamento comercial.</p>
+        </div>
+        <div class="hero-icon" aria-hidden="true">⌕</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumo dos leads">
+        <article class="stat-card"><span class="stat-label">LEADS SALVOS</span><strong id="statTotal">—</strong><small>Identificadores no banco local</small></article>
+        <article class="stat-card"><span class="stat-label">NOVOS</span><strong id="statNew">—</strong><small>Aguardando acompanhamento</small></article>
+        <article class="stat-card"><span class="stat-label">EM CONTATO</span><strong id="statContact">—</strong><small>Contato pendente ou realizado</small></article>
+        <article class="stat-card"><span class="stat-label">INTERESSADOS</span><strong id="statInterested">—</strong><small>Marcados como interessados</small></article>
+      </section>
+
+      <section class="panel search-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / DESCOBERTA</p><h2>Pesquisar empresas</h2></div>
+          <span class="api-chip">Google Places API</span>
+        </div>
+        <form id="searchForm" class="search-form">
+          <label>Nicho ou atividade<input id="nicho" name="nicho" placeholder="Ex.: pet shops, restaurantes, salões" required maxlength="100"></label>
+          <label>Cidade<input id="cidade" name="cidade" placeholder="Ex.: Ponta Porã" required maxlength="100"></label>
+          <label>Estado (UF)<input id="estado" name="estado" placeholder="MS" required minlength="2" maxlength="2" value="MS"></label>
+          <label>Resultados<select id="limite" name="limite"><option value="5">5 resultados</option><option value="10">10 resultados</option><option value="20" selected>20 resultados</option></select></label>
+          <label class="check-label"><input id="exigirTelefone" type="checkbox"> Somente com telefone público</label>
+          <button class="primary-button" id="searchButton" type="submit"><span>⌕</span> Pesquisar agora</button>
+        </form>
+        <div id="searchMessage" class="message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / RESULTADOS AO VIVO</p><h2>Possíveis oportunidades <span id="resultCount" class="count-pill">0</span></h2></div>
+          <button class="subtle-button" id="clearResults" type="button">Limpar resultados</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Empresa</th><th>Avaliação</th><th>Contato</th><th>Presença digital</th><th>Google Maps</th><th></th></tr></thead>
+            <tbody id="resultsBody"><tr><td colspan="6" class="empty-cell">Faça uma pesquisa para visualizar os resultados.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="attribution" translate="no"><span class="google-mark">Google Maps</span><span>Dados de estabelecimentos fornecidos por Google Maps. Conteúdo exibido em tempo real.</span></div>
+        <p class="fine-print">Os resultados sem site são aqueles sem site próprio informado na resposta do Google. Telefone público não significa WhatsApp confirmado. Os dados do Google não são gravados no banco local.</p>
+      </section>
+
+      <section class="panel leads-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / ORGANIZAÇÃO</p><h2>Meus leads salvos</h2><p class="section-copy">Aqui ficam os Place IDs e as informações de acompanhamento criadas no EmpressRadar.</p></div>
+          <button class="subtle-button" id="refreshLeads" type="button">↻ Atualizar lista</button>
+        </div>
+        <div id="leadsMessage" class="message" role="status" aria-live="polite"></div>
+        <div id="savedLeads" class="saved-leads"><div class="empty-state">Nenhum lead salvo ainda.</div></div>
+      </section>
+    </main>
+
+    <footer><span>EMPRESSRADAR V1.0</span><span>Executando somente neste computador · <span translate="no">Google Maps</span></span></footer>
+  </div>
+</body>
+</html>
